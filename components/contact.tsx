@@ -71,8 +71,8 @@ export default function Contact() {
               <ContactItem
                 icon={<Phone className="text-primary" size={24} />}
                 title="Phone"
-                content="+91-7890606669"
-                link="tel:+917890606669"
+                content="+91-7880606669"
+                link="tel:+917880606669"
               />
             </div>
 
