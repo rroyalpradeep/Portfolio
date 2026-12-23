@@ -2,48 +2,21 @@
 
 import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
-import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Download, Github, Linkedin, Mail, Moon, Pause, Phone, Play, ShoppingBag, Sun, Zap } from "lucide-react"
-import { achievements, codingProfiles, education, experience, profile, projects, skills, stats } from "@/lib/portfolio-data"
+import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Download, Github, Linkedin, Mail, Moon, Pause, Phone, Play, Sun } from "lucide-react"
+import { achievements, codingProfiles, education, experience, profile, skills, stats } from "@/lib/portfolio-data"
 
 import { ReactorBackground } from "./reactor-background"
 import { CodeLab } from "./code-lab"
+import { ProjectShowcase } from "./project-showcase"
+import { CinematicPortrait, CinematicAtmosphere } from "./cinematic-portrait"
 
-const navigation = [["Experience", "#experience"], ["Projects", "#projects"], ["Skills", "#skills"], ["Contact", "#contact"]]
+const navigation = [["Experience", "#experience"], ["Projects", "#projects"], ["Skills", "#skills"], ["Lab", "#workbench"], ["Contact", "#contact"]]
 
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
   const [ready, setReady] = useState(false)
   useEffect(() => setReady(true), [])
   return <button className="theme-toggle" type="button" disabled={!ready} aria-label={ready && resolvedTheme === "light" ? "Switch to dark theme" : "Switch to light theme"} onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}>{ready && resolvedTheme === "light" ? <Sun size={19} /> : <Moon size={19} />}</button>
-}
-
-function PortraitStage() {
-  return <div className="portrait-stage">
-    <div className="orbit orbit-one" aria-hidden="true"/><div className="orbit orbit-two" aria-hidden="true"/><div className="portrait-aura" aria-hidden="true"/>
-    <div className="portrait-frame"><img src="/reactor/portrait.webp" alt="Pradeep Soni portrait from his original portfolio" width="853" height="1280" fetchPriority="high"/></div>
-    <div className="float-chip chip-api"><Code2 size={20}/><div><small>ENGINEER</small><strong>REST APIs</strong></div></div>
-    <div className="float-chip chip-db"><Zap size={19}/><div><small>PERFORMANCE</small><strong>PostgreSQL</strong></div></div>
-    <div className="portrait-caption"><span className="status-dot"/> TradeIndia · Aug 2025 – Present</div>
-  </div>
-}
-
-function ProjectArtwork({ kind, title }: { kind: string; title: string }) {
-  if (kind === "shop") return <div className="project-art shop" role="img" aria-label="MultiRoleShop role workflow illustration"><div className="shop-demo"><div><ShoppingBag size={24}/><span>MultiRoleShop</span></div><div className="shop-roles"><span>Buyer</span><span>Vendor</span><span>Admin</span></div><div className="shop-flow"><span>Browse</span><span>Approve</span><span>Checkout</span></div><small>ROLE-BASED WORKFLOW · ILLUSTRATION</small></div></div>
-
-  const blog = kind === "blog"
-  const roles = blog ? ["Author", "Article", "Reader"] : ["Android", "Django API", "Device"]
-  const flow = blog ? ["Write", "Publish", "Read"] : ["Control", "Sync", "Switch"]
-  return <div className={"project-art " + kind} role="img" aria-label={blog ? "MyBlog publishing workflow illustration" : "Smart Home connected device workflow illustration"}>
-    <div className="shop-demo">
-      <div>
-        {blog ? <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 6c-2.7-2-5.7-2.7-9-2v15c3.3-.7 6.3 0 9 2 2.7-2 5.7-2.7 9-2V4c-3.3-.7-6.3 0-9 2Z"/><path d="M12 6v15M6 8.5l3 1.2M6 12l3 1.2M15 10.5l3-1.2M15 14l3-1.2"/></svg> : <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 11 12 3l10 8M5 10v11h14V10"/><path d="M8 12a6 6 0 0 1 8 0M9.8 14.5a3.4 3.4 0 0 1 4.4 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>}
-        <span>{title}</span>
-      </div>
-      <div className="shop-roles">{roles.map(role => <span key={role}>{role}</span>)}</div>
-      <div className="shop-flow">{flow.map(step => <span key={step}>{step}</span>)}</div>
-      <small>{blog ? "PUBLISHING WORKFLOW · ILLUSTRATION" : "CONNECTED DEVICES · ILLUSTRATION"}</small>
-    </div>
-  </div>
 }
 
 function Tags({ values }: { values: readonly string[] }) {
@@ -68,6 +41,7 @@ export default function MidnightPortfolio() {
     </header>
     <main id="main-content">
       <section id="home" className="container hero">
+        <CinematicAtmosphere/>
         <div className="hero-copy">
           <span className="eyebrow hero-eyebrow"><span className="status-dot"/> SOFTWARE ENGINEER / FULL STACK</span>
           <h1>Pradeep <span>Soni.</span></h1>
@@ -76,17 +50,11 @@ export default function MidnightPortfolio() {
           <div className="hero-actions"><a className="button primary" href="#projects">View my work <ArrowDown size={17} /></a><a className="button secondary" href={profile.resumePdf}><Download size={18} /> Download résumé</a></div>
           <div className="social-links"><a href={profile.github} aria-label="GitHub"><Github size={20} /></a><a href={profile.linkedin} aria-label="LinkedIn"><Linkedin size={20} /></a><a href={profile.resume}>Read online résumé <ArrowUpRight size={15} /></a></div>
         </div>
-        <PortraitStage />
+        <CinematicPortrait paused={paused} />
       </section>
       <div className="container"><dl className="stats">{stats.map(([value, label]) => <div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}</dl></div>
 
-      <section id="projects" className="container section">
-        <SectionHeading eyebrow="01 / Projects" title="Selected work" subtitle="Three projects across backend, full-stack and connected systems." />
-        <div className="project-grid">{projects.map(project => { return <article key={project.title} className="panel project-card">
-          <ProjectArtwork kind={project.kind} title={project.title}/>
-          <div className="project-copy"><p className="mono project-date">{project.date}</p><h3>{project.title}</h3><p>{project.description}</p><Tags values={project.tags} /><a className="text-link" href={project.url}>View repository <ArrowUpRight size={15} /></a></div>
-        </article> })}</div>
-      </section>
+      <ProjectShowcase />
 
       <section id="about" className="container section about-section">
         <SectionHeading eyebrow="02 / About" title="Engineering with purpose" />
@@ -104,7 +72,7 @@ export default function MidnightPortfolio() {
         <div className="coding-links">{codingProfiles.map(([label, href]) => <a className="text-link" key={label} href={href}>{label} <ArrowUpRight size={14} /></a>)}</div>
       </section>
 
-      <section id="workbench" className="container section"><SectionHeading eyebrow="Engineering lab" title="From code to outcome" subtitle="Explore small illustrative examples of API design, database optimization and typed UI components."/><CodeLab/></section>
+      <section id="workbench" className="container section"><SectionHeading eyebrow="Engineering lab" title="From code to outcome" subtitle="Experiment with API pagination, conditional SQL counts, typed React UI and binary search. All demos run locally on fictional data."/><CodeLab/></section>
 
       <section id="education" className="container section">
         <SectionHeading eyebrow="05 / Education" title="Academic foundation" />

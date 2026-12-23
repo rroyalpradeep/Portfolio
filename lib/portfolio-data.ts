@@ -30,9 +30,10 @@ export const projects = [
 
 export const skills = [
   ["Frontend", ["Angular", "TypeScript", "JavaScript", "React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"]],
-  ["Backend", ["Node.js", "Express.js", "NestJS", "Django", "RESTful APIs", "Microservices"]],
+  ["Backend", ["Node.js", "Express.js", "NestJS", "Django", "FastAPI", "RESTful APIs", "Microservices"]],
   ["Databases", ["MongoDB", "PostgreSQL", "MySQL", "Redis"]],
   ["Languages", ["JavaScript", "TypeScript", "Python", "Java", "C/C++", "Perl", "SQL"]],
+  ["Mobile & connected systems", ["Kotlin", "Jetpack Compose", "Android", "Firebase", "ESP8266"]],
   ["Cloud & DevOps", ["AWS (EC2, S3, Lambda)", "Docker", "Kubernetes", "Jenkins", "CI/CD"]],
   ["Tools & fundamentals", ["Git", "GitHub", "Bitbucket", "Jira", "Postman", "DSA", "OOP", "DBMS", "OS", "Design Patterns"]],
 ] as const

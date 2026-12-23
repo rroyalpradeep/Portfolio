@@ -1,6 +1,9 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import "./globals.css"
+import "./project-showcase.css"
+import "./code-lab-pro.css"
+import "./cinematic-hero.css"
 import { ThemeProvider } from "@/components/theme-provider"
 
 export const metadata: Metadata = {
