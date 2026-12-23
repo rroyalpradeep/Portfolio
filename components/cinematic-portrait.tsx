@@ -53,13 +53,12 @@ export function CinematicPortrait({ paused = false }: { paused?: boolean }) {
     <div className="cinematic-backlight" aria-hidden="true"/>
     <div className="cinematic-coordinate-grid" aria-hidden="true"/>
     <div className="cinematic-rings" aria-hidden="true"><span/><span/><span/></div>
+    <div className="cinematic-scan" aria-hidden="true"/>
     <div className="cinematic-depth">
       <figure className="cinematic-photo">
-        {/* The verified, existing original portrait; intentionally not generated. */}
+        {/* Owner-supplied portrait, kept at its original aspect ratio. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/reactor/portrait.webp" alt="Pradeep Soni" width="733" height="1100" fetchPriority="high"/>
-        <div className="cinematic-photo-shade" aria-hidden="true"/>
-        <div className="cinematic-scan" aria-hidden="true"/>
+        <img src="/reactor/portrait.webp?v=full-frame" alt="Pradeep Soni" width="733" height="1100" fetchPriority="high"/>
         <figcaption><span>TRADEINDIA</span><strong>Software Developer</strong><small>Aug 2025 — Present</small></figcaption>
       </figure>
       <div className="cinematic-chip cinematic-api"><Code2 size={21} aria-hidden="true"/><div><small>01 / SERVICES</small><strong>REST APIs</strong></div></div>
