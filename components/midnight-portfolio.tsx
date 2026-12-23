@@ -28,9 +28,22 @@ function PortraitStage() {
 }
 
 function ProjectArtwork({ kind, title }: { kind: string; title: string }) {
-  if (kind === "shop") return <div className="project-art shop" aria-label="MultiRoleShop role workflow illustration"><div className="shop-demo"><div><ShoppingBag size={24}/><span>MultiRoleShop</span></div><div className="shop-roles"><span>Buyer</span><span>Vendor</span><span>Admin</span></div><div className="shop-flow"><span>Browse</span><span>Approve</span><span>Checkout</span></div><small>ROLE-BASED WORKFLOW · ILLUSTRATION</small></div></div>
-  const image = kind === "blog" ? "/reactor/myblog.webp" : "/reactor/smart-home.webp"
-  return <div className={"project-art " + kind}><img src={image} alt={title + " original project artwork"} loading="lazy" width="700" height="700"/></div>
+  if (kind === "shop") return <div className="project-art shop" role="img" aria-label="MultiRoleShop role workflow illustration"><div className="shop-demo"><div><ShoppingBag size={24}/><span>MultiRoleShop</span></div><div className="shop-roles"><span>Buyer</span><span>Vendor</span><span>Admin</span></div><div className="shop-flow"><span>Browse</span><span>Approve</span><span>Checkout</span></div><small>ROLE-BASED WORKFLOW · ILLUSTRATION</small></div></div>
+
+  const blog = kind === "blog"
+  const roles = blog ? ["Author", "Article", "Reader"] : ["Android", "Django API", "Device"]
+  const flow = blog ? ["Write", "Publish", "Read"] : ["Control", "Sync", "Switch"]
+  return <div className={"project-art " + kind} role="img" aria-label={blog ? "MyBlog publishing workflow illustration" : "Smart Home connected device workflow illustration"}>
+    <div className="shop-demo">
+      <div>
+        {blog ? <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 6c-2.7-2-5.7-2.7-9-2v15c3.3-.7 6.3 0 9 2 2.7-2 5.7-2.7 9-2V4c-3.3-.7-6.3 0-9 2Z"/><path d="M12 6v15M6 8.5l3 1.2M6 12l3 1.2M15 10.5l3-1.2M15 14l3-1.2"/></svg> : <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 11 12 3l10 8M5 10v11h14V10"/><path d="M8 12a6 6 0 0 1 8 0M9.8 14.5a3.4 3.4 0 0 1 4.4 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>}
+        <span>{title}</span>
+      </div>
+      <div className="shop-roles">{roles.map(role => <span key={role}>{role}</span>)}</div>
+      <div className="shop-flow">{flow.map(step => <span key={step}>{step}</span>)}</div>
+      <small>{blog ? "PUBLISHING WORKFLOW · ILLUSTRATION" : "CONNECTED DEVICES · ILLUSTRATION"}</small>
+    </div>
+  </div>
 }
 
 function Tags({ values }: { values: readonly string[] }) {
