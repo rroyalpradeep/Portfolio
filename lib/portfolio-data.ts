@@ -29,7 +29,7 @@ export const projects = [
 ] as const
 
 export const skills = [
-  ["Frontend", ["Angular", "TypeScript", "JavaScript", "React.js", "HTML5", "CSS3", "Tailwind CSS"]],
+  ["Frontend", ["Angular", "TypeScript", "JavaScript", "React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"]],
   ["Backend", ["Node.js", "Express.js", "NestJS", "Django", "RESTful APIs", "Microservices"]],
   ["Databases", ["MongoDB", "PostgreSQL", "MySQL", "Redis"]],
   ["Languages", ["JavaScript", "TypeScript", "Python", "Java", "C/C++", "Perl", "SQL"]],
