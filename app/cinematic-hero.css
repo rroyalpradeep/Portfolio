@@ -20,7 +20,7 @@
 .hero-copy > :nth-child(7) {animation-delay:375ms}
 @keyframes cinematic-in {from{opacity:.25;transform:translate3d(0,24px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 
-/* Portrait reactor: tweak these three settings to resize, reframe or dim the halo.
+/* Portrait reactor: tweak these settings to resize, reframe or dim the halo.
    The square core (not the caption or chips) is the shared alignment reference. */
 .cinematic-stage {
   --portrait-core-size: clamp(300px, 39vw, 560px);
@@ -92,7 +92,7 @@
 .cinematic-backlight {
   z-index: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, #00ff6666 0%, #10b98145 46%, transparent 72%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--reactor-green) 40%, transparent) 0%, color-mix(in srgb, var(--reactor-emerald) 27%, transparent) 46%, transparent 72%);
   filter: blur(clamp(9px, 1.5vw, 22px));
   opacity: var(--glow-intensity);
   animation: cinematic-breathe 5s ease-in-out infinite alternate;
@@ -129,7 +129,7 @@
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   pointer-events: none;
-  background: conic-gradient(from 25deg, #063622, #10b981, #c6ffe0 22%, #00ff66 29%, #075d3d 40%, #031e15 58%, #00ff66 77%, #063622);
+  background: conic-gradient(from 25deg, #063622, var(--reactor-emerald), #c6ffe0 22%, var(--reactor-green) 29%, #075d3d 40%, #031e15 58%, var(--reactor-green) 77%, #063622);
   box-shadow: 0 0 18px #00ff6655, 0 0 42px #10b98142;
   opacity: var(--glow-intensity);
   animation: cinematic-orbit 9s linear infinite;
