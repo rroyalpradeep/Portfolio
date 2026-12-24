@@ -16,8 +16,6 @@ export function CinematicPortrait({ paused = false }: { paused?: boolean }) {
       cancelAnimationFrame(raf)
       el.style.setProperty("--tilt-x", "0deg")
       el.style.setProperty("--tilt-y", "0deg")
-      el.style.setProperty("--glint-x", "50%")
-      el.style.setProperty("--glint-y", "50%")
     }
     const move = (event: PointerEvent) => {
       if (paused || motion.matches || !precise.matches || event.pointerType !== "mouse") return
@@ -28,8 +26,6 @@ export function CinematicPortrait({ paused = false }: { paused?: boolean }) {
       raf = requestAnimationFrame(() => {
         el.style.setProperty("--tilt-x", `${(0.5-y)*10}deg`)
         el.style.setProperty("--tilt-y", `${(x-0.5)*12}deg`)
-        el.style.setProperty("--glint-x", `${x*100}%`)
-        el.style.setProperty("--glint-y", `${y*100}%`)
       })
     }
     reset()
@@ -50,15 +46,25 @@ export function CinematicPortrait({ paused = false }: { paused?: boolean }) {
     }
   }, [paused])
   return <div className="cinematic-stage" ref={stage}>
-    <div className="cinematic-backlight" aria-hidden="true"/>
-    <div className="cinematic-coordinate-grid" aria-hidden="true"/>
-    <div className="cinematic-rings" aria-hidden="true"><span/><span/><span/></div>
-    <div className="cinematic-scan" aria-hidden="true"/>
     <div className="cinematic-depth">
       <figure className="cinematic-photo">
-        {/* Owner-supplied portrait, kept at its original aspect ratio. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/reactor/portrait.webp?v=full-frame" alt="Pradeep Soni" width="733" height="1100" fetchPriority="high"/>
+        {/* One square coordinate system for the portrait, glow and every ring. */}
+        <div className="cinematic-portrait-core">
+          <div className="cinematic-coordinate-grid" aria-hidden="true"/>
+          <div className="cinematic-backlight" aria-hidden="true"/>
+          <div className="cinematic-rings" aria-hidden="true">
+            <span className="cinematic-ring-outer"/>
+            <span className="cinematic-ring-dashed"/>
+            <span className="cinematic-ring-metal"/>
+          </div>
+          <div className="cinematic-energy-ring" aria-hidden="true"/>
+          <div className="cinematic-photo-frame">
+            {/* Keep the original full-resolution asset; only the CSS crop changes. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/reactor/portrait.webp?v=full-frame" alt="Pradeep Soni" width="733" height="1100" fetchPriority="high"/>
+          </div>
+        </div>
+        {/* Caption lives outside the ring coordinate system and cannot offset it. */}
         <figcaption><span>TRADEINDIA</span><strong>Software Developer</strong><small>Aug 2025 — Present</small></figcaption>
       </figure>
       <div className="cinematic-chip cinematic-api"><Code2 size={21} aria-hidden="true"/><div><small>01 / SERVICES</small><strong>REST APIs</strong></div></div>
