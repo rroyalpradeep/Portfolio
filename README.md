@@ -146,3 +146,11 @@ View more projects on [my portfolio](https://pradeepsoni.tech).
 <p align="center">
   ⭐ If you like my work, consider giving this repository a star!
 </p>
+
+### Supported framework and validation
+
+The static portfolio uses Next.js 16 (Active LTS), React 19, and Node.js 22.13+ (or 24+). Use the committed npm lockfile: `npm ci`, then `npm run typecheck`, `npm run lint`, then `npm run build` and `npm run test:export`. The production export remains in `out/`; serve that directory using a static HTTP server to test what GitHub Pages will host. The deployment workflow remains main-branch/manual only; a feature branch does not publish the site. The pull-request verification workflow builds and tests without deploying.
+
+`npm run lint` checks the live app, its portfolio components and data. `npm run lint:all` also checks inactive legacy UI examples and components; it may surface pre-existing lint findings outside the live route. All TypeScript source, including legacy components, remains typechecked.
+
+For optional local Chromium interaction tests, install Playwright in your Python environment (`python -m pip install playwright`, then `python -m playwright install chromium`) and run `python scripts/smoke-browser.py` after the build. It serves only the local static export on a random loopback port and checks desktop/mobile theme and animation controls, project filters, the four code demos, asset loading and rendering. You may set `CHROMIUM_EXECUTABLE` when using an existing compatible Chromium binary.
