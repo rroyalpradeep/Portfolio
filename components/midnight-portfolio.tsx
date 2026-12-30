@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState, useSyncExternalStore } from "react"
 import { useTheme } from "next-themes"
 import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Download, Github, Linkedin, Mail, Moon, Pause, Phone, Play, Sun } from "lucide-react"
 import { achievements, codingProfiles, education, experience, profile, skills, stats } from "@/lib/portfolio-data"
@@ -12,10 +12,11 @@ import { CinematicPortrait, CinematicAtmosphere } from "./cinematic-portrait"
 
 const navigation = [["Experience", "#experience"], ["Projects", "#projects"], ["Skills", "#skills"], ["Lab", "#workbench"], ["Contact", "#contact"]]
 
+const subscribeToHydration = () => () => {}
+
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
-  const [ready, setReady] = useState(false)
-  useEffect(() => setReady(true), [])
+  const ready = useSyncExternalStore(subscribeToHydration, () => true, () => false)
   return <button className="theme-toggle" type="button" disabled={!ready} aria-label={ready && resolvedTheme === "light" ? "Switch to dark theme" : "Switch to light theme"} onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}>{ready && resolvedTheme === "light" ? <Sun size={19} /> : <Moon size={19} />}</button>
 }
 
